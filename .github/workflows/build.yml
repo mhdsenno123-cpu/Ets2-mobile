@@ -8,7 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ekstrak proyek
-        run: unzip -q "ETS2Launcher (1).zip"
+        run: |
+          ls -1 ETS2Launcher*.zip | LC_ALL=C sort | while read -r z; do unzip -qo "$z"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
